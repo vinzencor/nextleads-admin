@@ -1,15 +1,14 @@
 import { useState, useEffect } from 'react';
-import { supabase, Company, User, Lead, CallLog, PerformanceMetric } from '../lib/supabase';
+import { supabase, Company, User, Lead, CallLog } from '../lib/supabase';
 import {
   ArrowLeft,
   Building2,
   Users,
   Phone,
   TrendingUp,
-  DollarSign,
+
   Edit,
   Download,
-  Activity,
 } from 'lucide-react';
 import { UpgradePlanModal } from '../components/UpgradePlanModal';
 import {
@@ -24,7 +23,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
-import { format, subDays, startOfDay } from 'date-fns';
+import { format, subDays } from 'date-fns';
 
 interface CompanyDashboardProps {
   companyId: string;
@@ -36,13 +35,12 @@ export const CompanyDashboard = ({ companyId, onBack }: CompanyDashboardProps) =
   const [users, setUsers] = useState<User[]>([]);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [callLogs, setCallLogs] = useState<CallLog[]>([]);
-  const [metrics, setMetrics] = useState<PerformanceMetric[]>([]);
+
   const [loading, setLoading] = useState(true);
   const [editMode, setEditMode] = useState(false);
-  const [reportPeriod, setReportPeriod] = useState<'daily' | 'weekly' | 'monthly' | 'yearly'>('weekly');
+
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [couponCode, setCouponCode] = useState('');
-  const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
+
 
   const [editForm, setEditForm] = useState({
     name: '',
@@ -165,13 +163,7 @@ export const CompanyDashboard = ({ companyId, onBack }: CompanyDashboardProps) =
     setCallLogs(callLogsData || []);
 
     // Load performance metrics
-    const { data: metricsData } = await supabase
-      .from('performance_metrics')
-      .select('*')
-      .eq('company_id', companyId)
-      .order('date', { ascending: true });
 
-    setMetrics(metricsData || []);
 
     setLoading(false);
   };
@@ -380,9 +372,8 @@ export const CompanyDashboard = ({ companyId, onBack }: CompanyDashboardProps) =
                 value={editForm.max_staff}
                 onChange={(e) => setEditForm({ ...editForm, max_staff: parseInt(e.target.value) || 0 })}
                 disabled={editForm.plan_type !== 'enterprise'}
-                className={`w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white ${
-                  editForm.plan_type !== 'enterprise' ? 'opacity-50 cursor-not-allowed' : ''
-                }`}
+                className={`w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white ${editForm.plan_type !== 'enterprise' ? 'opacity-50 cursor-not-allowed' : ''
+                  }`}
                 min="1"
               />
               {editForm.plan_type !== 'enterprise' && (
@@ -412,14 +403,12 @@ export const CompanyDashboard = ({ companyId, onBack }: CompanyDashboardProps) =
                 <button
                   type="button"
                   onClick={() => setEditForm({ ...editForm, voxbay_enabled: !editForm.voxbay_enabled })}
-                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                    editForm.voxbay_enabled ? 'bg-green-600' : 'bg-gray-300 dark:bg-gray-600'
-                  }`}
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${editForm.voxbay_enabled ? 'bg-green-600' : 'bg-gray-300 dark:bg-gray-600'
+                    }`}
                 >
                   <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      editForm.voxbay_enabled ? 'translate-x-6' : 'translate-x-1'
-                    }`}
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${editForm.voxbay_enabled ? 'translate-x-6' : 'translate-x-1'
+                      }`}
                   />
                 </button>
               </div>
@@ -433,9 +422,8 @@ export const CompanyDashboard = ({ companyId, onBack }: CompanyDashboardProps) =
                   onChange={(e) => setEditForm({ ...editForm, voxbay_access_token: e.target.value })}
                   placeholder="Enter Voxbay API access token"
                   disabled={!editForm.voxbay_enabled}
-                  className={`w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white ${
-                    !editForm.voxbay_enabled ? 'opacity-50 cursor-not-allowed' : ''
-                  }`}
+                  className={`w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white ${!editForm.voxbay_enabled ? 'opacity-50 cursor-not-allowed' : ''
+                    }`}
                 />
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                   API token from Voxbay for call recording integration
@@ -673,11 +661,10 @@ export const CompanyDashboard = ({ companyId, onBack }: CompanyDashboardProps) =
                     </td>
                     <td className="py-3 px-4">
                       <span
-                        className={`px-2 py-1 rounded-full text-xs font-semibold ${
-                          user.role === 'manager'
-                            ? 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200'
-                            : 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
-                        }`}
+                        className={`px-2 py-1 rounded-full text-xs font-semibold ${user.role === 'manager'
+                          ? 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200'
+                          : 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
+                          }`}
                       >
                         {user.role}
                       </span>

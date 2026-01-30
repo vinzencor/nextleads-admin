@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
-import { Plus, Edit2, Trash2, Tag, Percent, Calendar, CheckCircle, XCircle } from 'lucide-react';
+import { Plus, Edit2, Trash2, Tag, CheckCircle, XCircle } from 'lucide-react';
 
 interface Coupon {
   id: string;
@@ -274,11 +274,10 @@ export const Coupons = () => {
                     key={plan}
                     type="button"
                     onClick={() => togglePlan(plan)}
-                    className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                      formData.applicable_plans.includes(plan)
+                    className={`px-4 py-2 rounded-lg font-medium transition-all ${formData.applicable_plans.includes(plan)
                         ? 'bg-blue-600 text-white'
                         : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
-                    }`}
+                      }`}
                   >
                     {plan.charAt(0).toUpperCase() + plan.slice(1)}
                   </button>

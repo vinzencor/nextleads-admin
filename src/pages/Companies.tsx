@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase, Company } from '../lib/supabase';
-import { Search, Building2, Users, Calendar, TrendingUp, ChevronRight } from 'lucide-react';
+import { Search, Building2, Users, Calendar, ChevronRight } from 'lucide-react';
 
 interface CompaniesProps {
   onSelectCompany: (companyId: string) => void;
